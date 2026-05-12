@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════════
+   PMS C&S SARL — Design Tokens & Reset
+   ═══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    /* Light Theme (Default) */
+    --bg-primary: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-glass: rgba(0,0,0,0.02);
+    --border-glass: rgba(0,0,0,0.08);
+    --border-hover: rgba(0,150,199,0.4);
+    --accent: #0096c7;
+    --accent2: #6d28d9;
+    --gradient: linear-gradient(135deg, #0096c7, #6d28d9);
+    --text: #334155;
+    --text-heading: #0f172a;
+    --text-dim: #475569;
+    --text-muted: #94a3b8;
+    --success: #10b981;
+    --error: #ef4444;
+    --white: #ffffff; /* literal white for always-white elements */
+    
+    /* Typography */
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --fs-display: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+    --fs-h1: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+    --fs-h2: clamp(1.5rem, 3vw + 0.5rem, 2.5rem);
+    --fs-h3: clamp(1.1rem, 1.5vw + 0.5rem, 1.4rem);
+    --fs-body: clamp(0.95rem, 0.5vw + 0.75rem, 1.1rem);
+    --fs-small: clamp(0.8rem, 0.5vw + 0.6rem, 0.9rem);
+    
+    /* Layout */
+    --radius: 16px;
+    --radius-lg: 24px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --transition: 0.4s var(--ease);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px rgba(0,150,199,0.15);
+    --shadow-card: 0 8px 32px rgba(0,0,0,0.05);
+
+    /* Specific components */
+    --header-bg: rgba(255,255,255,0.7);
+    --header-bg-solid: rgba(255,255,255,0.98);
+    --mobile-menu-bg: rgba(255,255,255,0.98);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0a0a0f;
+    --bg-surface: #12121a;
+    --bg-glass: rgba(255,255,255,0.03);
+    --border-glass: rgba(255,255,255,0.06);
+    --border-hover: rgba(0,212,255,0.3);
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --gradient: linear-gradient(135deg, #00d4ff, #7c3aed);
+    --text: #e8e8ed;
+    --text-heading: #ffffff;
+    --text-dim: #8b8b9e;
+    --text-muted: #555568;
+    --shadow-glow: 0 0 40px rgba(0,212,255,0.08);
+    --shadow-card: 0 8px 32px rgba(0,0,0,0.3);
+    --header-bg: rgba(10,10,15,0.6);
+    --header-bg-solid: rgba(10,10,15,0.95);
+    --mobile-menu-bg: rgba(12,12,20,0.98);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+img { max-width:100%; height:auto; display:block; }
+a { color: var(--accent); text-decoration: none; transition: var(--transition); }
+a:hover { color: var(--text-heading); }
+ul { list-style: none; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Utility */
+.gradient-text { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.section-label { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); margin-bottom: 12px; }
+.section-title { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; color: var(--text-heading); margin-bottom: 20px; }
+.section-desc { color: var(--text-dim); max-width: 600px; line-height: 1.8; }
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* Glass Card Base */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+.glass:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-4px);
+}
+
+/* Reveal Animation */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+.reveal:nth-child(5) { transition-delay: 0.4s; }
+
+/* Button */
+.btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 32px;
+    background: var(--gradient);
+    color: var(--white); font-weight: 600; font-size: 0.95rem;
+    border: none; border-radius: 50px; cursor: pointer;
+    transition: var(--transition); position: relative; overflow: hidden;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.3); color: var(--white); }
+.btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 32px;
+    background: transparent; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 50px;
+    font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    transition: var(--transition);
+}
+.btn-outline:hover { background: var(--accent); color: var(--bg-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+}

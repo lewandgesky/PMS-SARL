@@ -3,26 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PMS | Conseil & Shop </title>
-    <link rel="shortcut icon" href="public\img\logos\logo.png" type="image/x-icon">
+    <meta name="description" content="Découvrez nos solutions : Audit, Conseil Comptable & Fiscal, Ingénierie IT, Finance et Formation professionnelle.">
+    <title>Solutions & Services | PMS C&S SARL</title>
+    <link rel="shortcut icon" href="public/img/logos/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-    <header>
+    <header id="main-header">
         <nav class="container">
-            <div class="logo">
-                <img src="public\img\logos\logo.png" alt="Logo">
+            <div class="logo"><img src="public/img/logos/logo.png" alt="Logo"></div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </div>
             </div>
-
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="about.html">À propos</a></li>
                 <li><a href="solutions.html" class="active">Solutions</a></li>
@@ -32,154 +32,134 @@
         </nav>
     </header>
 
-    <section class="hero-solutions">
-        <div class="hero-content">
-            <h1>Nos Solutions & Services</h1>
-            <p>Accueil > solutions</p>
+    <section class="page-hero">
+        <div>
+            <h1>Nos Solutions & <span class="gradient-text">Services</span></h1>
+            <p class="breadcrumb">Accueil <span>›</span> Solutions</p>
         </div>
     </section>
 
-    <section class="solutions-section container" id="solutions-grid">
-        <div class="section-header reveal-item">
-            <h2>Nos Solutions & Services</h2>
-            <p>Une expertise multisectorielle pour propulser la performance de votre entreprise.</p>
+    <section class="solutions-section container">
+        <div class="section-header reveal">
+            <p class="section-label">Expertise multisectorielle</p>
+            <h2>Des solutions <span class="gradient-text">sur mesure</span></h2>
+            <p class="section-desc mx-auto">Une expertise multisectorielle pour propulser la performance de votre entreprise.</p>
         </div>
 
         <div class="solutions-grid">
-            <div class="solution-card reveal-item">
-                <div class="card-image">
-                    <img src="public/img/solutions/Audit.jpg" alt="Audit & Risk">
-                </div>
+            <div class="solution-card reveal">
+                <div class="card-image"><img src="public/img/solutions/Audit.jpg" alt="Audit & Risk"></div>
                 <div class="card-content">
                     <h3><i class="fas fa-search-dollar"></i> Audit & Risk Management</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check-circle"></i> Budgets & procedures</li>
-                        <li><i class="fas fa-check-circle"></i> Controle interne & Risk Management</li>
+                        <li><i class="fas fa-check-circle"></i> Budgets & procédures</li>
+                        <li><i class="fas fa-check-circle"></i> Contrôle interne & Risk Management</li>
                         <li><i class="fas fa-check-circle"></i> Audit organisationnel et financier</li>
-                        <li><i class="fas fa-check-circle"></i> Mise en place d’outils de pilotage</li>
+                        <li><i class="fas fa-check-circle"></i> Mise en place d'outils de pilotage</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="solution-card reveal-item">
-                <div class="card-image">
-                    <img src="public/img/solutions/fiscalité.jpg" alt="conseil & Fiscalité">
-                </div>
+            <div class="solution-card reveal">
+                <div class="card-image"><img src="public/img/solutions/fiscalité.jpg" alt="Conseil & Fiscalité"></div>
                 <div class="card-content">
-                    <h3><i class="fas fa-chart-line"></i> Conseils Comptabilité & Fiscalité</h3>
+                    <h3><i class="fas fa-chart-line"></i> Comptabilité & Fiscalité</h3>
                     <ul class="service-list">
                         <li><i class="fas fa-check-circle"></i> Accompagnement comptable et tenue des comptes</li>
                         <li><i class="fas fa-check-circle"></i> Conseil et optimisation fiscale</li>
                         <li><i class="fas fa-check-circle"></i> Paie, Fiscalité & Contentieux</li>
                         <li><i class="fas fa-check-circle"></i> Production des états financiers</li>
-
                     </ul>
                 </div>
             </div>
 
-            <div class="solution-card reveal-item">
-                <div class="card-image">
-                    <img src="public/img/solutions/IT.jpg" alt="Solutions informatiques">
-                </div>
+            <div class="solution-card reveal">
+                <div class="card-image"><img src="public/img/solutions/IT.jpg" alt="Solutions IT"></div>
                 <div class="card-content">
                     <h3><i class="fas fa-laptop-code"></i> Ingénierie IT & Projets</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check-circle"></i> Administration Système & Réseaux </li>
+                        <li><i class="fas fa-check-circle"></i> Administration Système & Réseaux</li>
                         <li><i class="fas fa-check-circle"></i> Gestion et sécurisation des données</li>
-                        <li><i class="fas fa-check-circle"></i> Paramétrage de logiciels (paie, comptabilité, gestion commerciale)</li>
-                        <li><i class="fas fa-check-circle"></i> Création de sites internet et Applications Mobiles</li>
-                        <li><i class="fas fa-check-circle"></i> Installation et entretien des systèmes de video surveillance</li>
+                        <li><i class="fas fa-check-circle"></i> Paramétrage de logiciels</li>
+                        <li><i class="fas fa-check-circle"></i> Création de sites internet et Apps</li>
+                        <li><i class="fas fa-check-circle"></i> Vidéo surveillance</li>
                         <li><i class="fas fa-check-circle"></i> Modélisation des systèmes de gestion</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="solution-card reveal-item">
-                <div class="card-image">
-                    <img src="public/img/solutions/projets.jpg" alt="Ingénierie & Projets">
-                </div>
+            <div class="solution-card reveal">
+                <div class="card-image"><img src="public/img/solutions/projets.jpg" alt="Ingénierie Financière"></div>
                 <div class="card-content">
                     <h3><i class="fas fa-industry"></i> Ingénierie Financière</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check-circle"></i> Etudes, Projets & Analyse Financière</li>
-                        <li><i class="fas fa-check-circle"></i> Elaborations de Business plan</li>
+                        <li><i class="fas fa-check-circle"></i> Études, Projets & Analyse Financière</li>
+                        <li><i class="fas fa-check-circle"></i> Élaboration de Business Plans</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="solution-card reveal-item">
-                <div class="card-image">
-                    <img src="public/img/solutions/formations.jpg" alt="Formation">
-                </div>
+            <div class="solution-card reveal">
+                <div class="card-image"><img src="public/img/solutions/formations.jpg" alt="Formation"></div>
                 <div class="card-content">
                     <h3><i class="fas fa-graduation-cap"></i> Formation</h3>
                     <ul class="service-list">
-                        <li><i class="fas fa-check-circle"></i> Formations sur le traitement &  l'Optimisation de la paie</li>
-                        <li><i class="fas fa-check-circle"></i> Initiation Comptabilité générale</li>
-                        <li><i class="fas fa-check-circle"></i> Utilisation logiciels paie, Comptabilité et gestion commerciale</li>
-                        <li><i class="fas fa-check-circle"></i> Controle des gestions et analyse des écarts</li>
-                        <li><i class="fas fa-check-circle"></i> Gestion, suivi et analyse budgétaire</li>
-                        <li><i class="fas fa-check-circle"></i> Gestion des stocks et techniques d'inventaires</li>
-                        <li><i class="fas fa-check-circle"></i> Gestion de la trésorie en date de valeur</li>
+                        <li><i class="fas fa-check-circle"></i> Optimisation de la paie</li>
+                        <li><i class="fas fa-check-circle"></i> Comptabilité générale</li>
+                        <li><i class="fas fa-check-circle"></i> Logiciels paie, compta et gestion</li>
+                        <li><i class="fas fa-check-circle"></i> Contrôle de gestion & analyse des écarts</li>
+                        <li><i class="fas fa-check-circle"></i> Gestion budgétaire</li>
+                        <li><i class="fas fa-check-circle"></i> Gestion des stocks & inventaires</li>
+                        <li><i class="fas fa-check-circle"></i> Trésorerie en date de valeur</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
-   
+
     <footer class="main-footer">
-    <div class="container footer-grid">
-        <div class="footer-col about">
-            <div class="footer-logo">
-                <img src="public\img\logos\logo.png" alt="PMS C&S Logo">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo"><img src="public/img/logos/logo.png" alt="PMS C&S Logo"></div>
+                <p>Expertise, Conseil et Accompagnement pour la performance durable de votre entreprise.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
             </div>
-            <p>Expertise, Conseil et Accompagnement pour la performance durable de votre entreprise.</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
+            <div class="footer-col">
+                <h4>Liens Rapides</h4>
+                <ul>
+                    <li><a href="about.html">Qui sommes-nous ?</a></li>
+                    <li><a href="Carrière.html">Informations</a></li>
+                    <li><a href="Contact.html">Contactez-nous</a></li>
+                </ul>
             </div>
-        </div>
-
-        <div class="footer-col">
-            <h4>Liens Rapides</h4>
-            <ul>
-                <li><a href="about.html">Qui sommes-nous ?</a></li>
-                <li><a href="Carrière.html">Informations</a></li>
-                <li><a href="Contact.html">Contactez-nous</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Nos Solutions</h4>
-            <ul>
-                <li><a>Conseil & Gestion</a></li>
-                <li><a>Audit & Finance</a></li>
-                <li><a>Ingénieries & Projets</a></li>
-                <li><a>Solutions Informatiques</a></li>
-                <li><a>Formation</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Contactez-nous</h4>
-            <div class="contact-info">
-                <p><i class="fas fa-map-marker-alt"></i>Rue Expert, Lendi</p>
-                <p><i class="fas fa-phone-alt"></i> +237 694 344 592</p>
-                <p><i class="fas fa-phone-alt"></i> +237 674 834 911</p>
-                <p><i class="fab fa-whatsapp"></i> +237 694 344 592</p>
-                <p><i class="fas fa-envelope"></i> contact@pmsconseil.com</p>
+            <div class="footer-col">
+                <h4>Nos Solutions</h4>
+                <ul>
+                    <li><a href="solutions.html">Conseil & Gestion</a></li>
+                    <li><a href="solutions.html">Audit & Finance</a></li>
+                    <li><a href="solutions.html">Ingénieries & Projets</a></li>
+                    <li><a href="solutions.html">Solutions IT</a></li>
+                    <li><a href="solutions.html">Formation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contactez-nous</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Rue Expert, Lendi</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 694 344 592</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 674 834 911</p>
+                    <p><i class="fab fa-whatsapp"></i> +237 694 344 592</p>
+                    <p><i class="fas fa-envelope"></i> contact@pmsconseil.com</p>
+                </div>
             </div>
         </div>
-    </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p></div></div>
+    </footer>
 
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p>
-        </div>
-    </div>
-</footer>
-
-    <script src="solutions-v2.js"></script>
+    <script src="script-v2.js"></script>
 </body>
 </html>

@@ -3,77 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PMS | Conseil & Shop</title>
+    <meta name="description" content="Contactez PMS Conseil & Shop — formulaire, téléphone, email et localisation à Douala, Cameroun.">
+    <title>Contact | PMS C&S SARL</title>
     <link rel="shortcut icon" href="public/img/logos/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body>
 
-    <header>
+    <header id="main-header">
         <nav class="container">
-            <div class="logo">
-                <img src="public/img/logos/logo.png" alt="Logo">
+            <div class="logo"><img src="public/img/logos/logo.png" alt="Logo"></div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </div>
             </div>
-
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="about.html">À propos</a></li>
                 <li><a href="solutions.html">Solutions</a></li>
                 <li><a href="Carrière.html">Informations</a></li>
-                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="Contact.html" class="active">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="contact-hero">
         <div class="container">
-            <h1>Contactez-nous</h1>
-            <p>Notre équipe d'experts est à votre disposition pour répondre à vos besoins spécifiques.</p>
+            <p class="section-label reveal">Parlons de votre projet</p>
+            <h1 class="reveal">Contactez-<span class="gradient-text">nous</span></h1>
+            <p class="reveal" style="color: var(--text-dim);">Notre équipe d'experts est à votre disposition pour répondre à vos besoins spécifiques.</p>
         </div>
     </section>
 
-    <section class="contact-info container">
+    <section class="container" style="position: relative; z-index: 2;">
         <div class="info-grid">
-            <div class="info-card">
+            <div class="info-card reveal">
                 <i class="fas fa-map-marker-alt"></i>
-                <h3>VISITEZ NOS BUREAUX</h3>
-                <p>Rue Expert, Lendi<br>Douala-Cameroun</p>
+                <h3>Visitez nos bureaux</h3>
+                <p>Rue Expert, Lendi<br>Douala — Cameroun</p>
             </div>
-            <div class="info-card">
+            <div class="info-card reveal">
                 <i class="fas fa-phone-alt"></i>
-                <h3>PARLONS-EN</h3>
-                <p><i class="fab fa-whatsapp"></i>+237 694 344 592<br>+237 674 834 911</p>
+                <h3>Parlons-en</h3>
+                <p><i class="fab fa-whatsapp" style="color: var(--accent);"></i> +237 694 344 592<br>+237 674 834 911</p>
             </div>
-            <div class="info-card">
+            <div class="info-card reveal">
                 <i class="fas fa-envelope"></i>
-                <h3>ENVOYEZ-NOUS UN E-MAIL</h3>
-                <p>contact@pmsconseil.com<br></p>
+                <h3>Envoyez un e-mail</h3>
+                <p>contact@pmsconseil.com</p>
             </div>
         </div>
     </section>
-    <div class="contact-intro container reveal-item">
-    <h2>Vous avez un projet ou une question ?</h2>
-    <p>
-        Remplissez le formulaire ci-dessous. Notre équipe vous répondra dans les plus brefs délais 
-        pour discuter de vos besoins et vous proposer des solutions sur mesure.
-    </p>
-</div>
 
-<div class="contact-wrapper">
+    <div class="contact-intro container reveal">
+        <h2>Vous avez un projet ou une <span class="gradient-text">question</span> ?</h2>
+        <p>Remplissez le formulaire ci-dessous. Notre équipe vous répondra dans les plus brefs délais pour discuter de vos besoins et vous proposer des solutions sur mesure.</p>
     </div>
 
-    <section class="contact-section container">
+    <section class="container" style="padding-bottom: 80px;">
         <div class="contact-wrapper">
-            <div class="form-container">
-                <h2>Envoyez-nous un message</h2>
+            <div class="form-container reveal">
+                <h2>Envoyez-nous un <span class="gradient-text">message</span></h2>
                 <form id="contact-form">
                     <div class="input-group">
                         <input type="text" name="user_name" placeholder="Votre nom complet" required>
@@ -81,7 +77,6 @@
                     </div>
                     <input type="email" name="user_email" placeholder="Votre adresse e-mail" required>
                     <textarea name="message" placeholder="Votre message..." rows="5" required></textarea>
-                    
                     <button type="submit" id="submit-btn">
                         <span class="btn-text">Envoyer</span>
                         <i class="fas fa-paper-plane"></i>
@@ -89,36 +84,37 @@
                     <div id="form-status"></div>
                 </form>
             </div>
-
-            <div class="map-container">
-    <iframe 
-        src="https://maps.google.com/maps?q=4.1425545502758, 9.773077937554016&t=h&z=16&output=embed" 
-        width="100%" 
-        height="100%" 
-        style="border:0;" 
-        allowfullscreen="" 
-        loading="lazy" 
-        referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-</div>
+            <div class="map-container reveal">
+                <iframe src="https://maps.google.com/maps?q=4.1425545502758,9.773077937554016&t=h&z=16&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
         </div>
     </section>
 
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p>
-        </div>
-    </div>
+    <div class="footer-bottom"><div class="container"><p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p></div></div>
 
-
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
-<script type="text/javascript">
-   (function(){
-      emailjs.init("1yWA4dRfwA1f7yD1e"); // Remplace par ta vraie clé
-   })();
-</script>
-
-<script src="contact-v2.js"></script>
+    <script type="text/javascript">(function(){ emailjs.init("1yWA4dRfwA1f7yD1e"); })();</script>
+    <script src="script-v2.js"></script>
+    <script>
+        // Contact form EmailJS
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const btn = document.getElementById('submit-btn');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi...';
+                btn.disabled = true;
+                emailjs.sendForm('service_blfrgp6', 'template_ba13ngv', this)
+                    .then(() => {
+                        btn.innerHTML = '<i class="fas fa-check"></i> Envoyé !';
+                        contactForm.reset();
+                        setTimeout(() => { btn.innerHTML = 'Envoyer <i class="fas fa-paper-plane"></i>'; btn.disabled = false; }, 3000);
+                    }, (err) => {
+                        btn.innerHTML = 'Réessayer <i class="fas fa-redo"></i>';
+                        btn.disabled = false;
+                        document.getElementById('form-status').innerHTML = '<p class="error">Erreur d\'envoi. Veuillez réessayer.</p>';
+                    });
+            });
+        }
+    </script>
 </body>
 </html>

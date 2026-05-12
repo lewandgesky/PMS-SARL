@@ -1,89 +1,99 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PMS | Conseil & shop</title>
-    <link rel="shortcut icon" href="public\img\logos\logo.png" type="image/x-icon">
+    <meta name="description"
+        content="Découvrez PMS Conseil & Shop — notre mission, vision, valeurs et l'histoire de notre cabinet d'expertise au Cameroun.">
+    <title>À propos | PMS C&S SARL</title>
+    <link rel="shortcut icon" href="public/img/logos/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-    <header>
+    <header id="main-header">
         <nav class="container">
-            <div class="logo">
-                <img src="public\img\logos\logo.png" alt="Logo">
+            <div class="logo"><img src="public/img/logos/logo.png" alt="Logo"></div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </div>
             </div>
-
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="about.html" class="active">À propos</a></li>
                 <li><a href="solutions.html">Solutions</a></li>
                 <li><a href="Carrière.html">Informations</a></li>
                 <li><a href="Contact.html">Contact</a></li>
             </ul>
+        </nav>
     </header>
 
-    <section class="hero-about">
-        <div class="hero-content">
-            <h1>À propos de nous</h1>
-            <p>Accueil > À propos de nous</p>
+    <section class="page-hero">
+        <div>
+            <h1>À propos de <span class="gradient-text">nous</span></h1>
+            <p class="breadcrumb">Accueil <span>›</span> À propos</p>
         </div>
     </section>
-    <section class="intro-section container">
-        <div class="content-wrapper">
-            <h2>Qui est PMS C&S ?</h2>
-            <p>
-                PMS Conseil SARL est un cabinet spécialisé dans le conseil, l’expertise et l’accompagnement des entreprises. 
-                Née de l'évolution de Dreams Industry Solutions (2015) et Proximity Multi-Services (2017), 
-                notre structure s'est affirmée en 2023 comme un acteur majeur de l'audit et de l'optimisation de la performance.
-            </p>
-        </div>
-    </section>
-    <section class="mission-vision container">
-        <div class="grid-2">
-            <div class="text-box">
-                <h3>Notre Mission</h3>
-                <p>Fournir aux entreprises des services de haute qualité, adaptés à leurs besoins spécifiques, en exploitant tout le potentiel de la gestion moderne et de la finance digitale.</p>
-            </div>
-            <div class="image-box">
-                <img src="public\img\slider\slider2.jpg" alt="Équipe au travail">
-            </div>
-        </div>
 
-        <div class="grid-2 reverse">
+    <section class="intro-section container">
+        <div class="content-wrapper reveal">
+            <p class="section-label">Notre histoire</p>
+            <h2>Qui est <span class="gradient-text">PMS C&S</span> ?</h2>
+            <p>PMS Conseil SARL est un cabinet spécialisé dans le conseil, l'expertise et l'accompagnement des
+                entreprises. Née de l'évolution de Dreams Industry Solutions (2015) et Proximity Multi-Services (2017),
+                notre structure s'est affirmée en 2023 comme un acteur majeur de l'audit et de l'optimisation de la
+                performance.</p>
+        </div>
+    </section>
+
+    <section class="mission-vision container">
+        <div class="grid-2 reveal">
             <div class="text-box">
-                <h3>Notre Vision</h3>
-                <p>Devenir le leader du conseil stratégique en Afrique, en accompagnant la croissance durable de nos partenaires grâce à des solutions innovantes et une expertise de pointe.</p>
+                <p class="section-label">Engagement</p>
+                <h3>Notre <span class="gradient-text">Mission</span></h3>
+                <p>Fournir aux entreprises des services de haute qualité, adaptés à leurs besoins spécifiques, en
+                    exploitant tout le potentiel de la gestion moderne et de la finance digitale.</p>
             </div>
             <div class="image-box">
-                <img src="public\img\slider\about_2.png" alt="Vision stratégique">
+                <img src="public/img/slider/slider2.jpg" alt="Équipe au travail">
+            </div>
+        </div>
+        <div class="grid-2 reverse reveal">
+            <div class="text-box">
+                <p class="section-label">Ambition</p>
+                <h3>Notre <span class="gradient-text">Vision</span></h3>
+                <p>Devenir le leader du conseil stratégique en Afrique, en accompagnant la croissance durable de nos
+                    partenaires grâce à des solutions innovantes et une expertise de pointe.</p>
+            </div>
+            <div class="image-box">
+                <img src="public/img/slider/about_2.png" alt="Vision stratégique">
             </div>
         </div>
     </section>
 
     <section class="values-section">
         <div class="container">
-            <h2 class="center-title">Nos Valeurs</h2>
+            <p class="section-label text-center reveal">Principes fondateurs</p>
+            <h2 class="center-title reveal">Nos <span class="gradient-text">Valeurs</span></h2>
             <div class="values-grid">
-                <div class="value-card">
+                <div class="value-card reveal">
                     <i class="fas fa-rocket"></i>
                     <h4>Excellence</h4>
                     <p>Nous visons la perfection dans chaque mission d'audit et de conseil.</p>
                 </div>
-                <div class="value-card">
+                <div class="value-card reveal">
                     <i class="fas fa-handshake"></i>
                     <h4>Intégrité</h4>
                     <p>Une transparence totale et une éthique irréprochable avec nos partenaires.</p>
                 </div>
-                <div class="value-card">
+                <div class="value-card reveal">
                     <i class="fas fa-lightbulb"></i>
                     <h4>Innovation</h4>
                     <p>Optimiser la performance par des solutions technologiques et stratégiques.</p>
@@ -91,59 +101,55 @@
             </div>
         </div>
     </section>
+
     <footer class="main-footer">
-    <div class="container footer-grid">
-        <div class="footer-col about">
-            <div class="footer-logo">
-                <img src="public\img\logos\logo.png" alt="PMS C&S Logo">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo"><img src="public/img/logos/logo.png" alt="PMS C&S Logo"></div>
+                <p>Expertise, Conseil et Accompagnement pour la performance durable de votre entreprise.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
             </div>
-            <p>Expertise, Conseil et Accompagnement pour la performance durable de votre entreprise.</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
+            <div class="footer-col">
+                <h4>Liens Rapides</h4>
+                <ul>
+                    <li><a href="about.html">Qui sommes-nous ?</a></li>
+                    <li><a href="Carrière.html">Informations</a></li>
+                    <li><a href="Contact.html">Contactez-nous</a></li>
+                </ul>
             </div>
-        </div>
-
-        <div class="footer-col">
-            <h4>Liens Rapides</h4>
-            <ul>
-                <li><a href="about">Qui sommes-nous ?</a></li>
-                <li><a href="Carrière.html">Informations</a></li>
-                <li><a href="Contact.html">Contactez-nous</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Nos Solutions</h4>
-            <ul>
-                <li><a>Conseil & Gestion</a></li>
-                <li><a>Audit & Finance</a></li>
-                <li><a>Ingénieries & Projets</a></li>
-                <li><a>Solutions Informatiques</a></li>
-                <li><a>Formation</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Contactez-nous</h4>
-            <div class="contact-info">
-                <p><i class="fas fa-map-marker-alt"></i>Rue Expert, Lendi</p>
-                <p><i class="fas fa-phone-alt"></i> +237 694 344 592</p>
-                <p><i class="fas fa-phone-alt"></i> +237 674 834 911</p>
-                <p><i class="fab fa-whatsapp"></i> +237 694 344 592</p>
-                <p><i class="fas fa-envelope"></i> contact@pmsconseil.com</p>
+            <div class="footer-col">
+                <h4>Nos Solutions</h4>
+                <ul>
+                    <li><a href="solutions.html">Conseil & Gestion</a></li>
+                    <li><a href="solutions.html">Audit & Finance</a></li>
+                    <li><a href="solutions.html">Ingénieries & Projets</a></li>
+                    <li><a href="solutions.html">Solutions IT</a></li>
+                    <li><a href="solutions.html">Formation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contactez-nous</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Rue Expert, Lendi</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 694 344 592</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 674 834 911</p>
+                    <p><i class="fab fa-whatsapp"></i> +237 694 344 592</p>
+                    <p><i class="fas fa-envelope"></i> contact@pmsconseil.com</p>
+                </div>
             </div>
         </div>
-    </div>
-
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p>
+            </div>
         </div>
-    </div>
-</footer>
+    </footer>
 
-    <script src="about-v2.js"></script>
+    <script src="script-v2.js"></script>
 </body>
+
 </html>

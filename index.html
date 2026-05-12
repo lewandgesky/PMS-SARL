@@ -1,28 +1,41 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PMS | Conseil & Shop</title>
-    <link rel="shortcut icon" href="public\img\logos\logo.png" type="image/x-icon">
+    <meta name="description"
+        content="PMS Conseil & Shop — Cabinet spécialisé dans le conseil, l'expertise et l'accompagnement des entreprises. Audit, Finance, IT et Formation au Cameroun.">
+    <meta property="og:title" content="PMS C&S SARL — Conseil & Expertise">
+    <meta property="og:description"
+        content="Cabinet de conseil en gestion, audit et performance d'entreprise basé à Douala, Cameroun.">
+    <meta property="og:type" content="website">
+    <title>PMS C&S | Conseil & Expertise d'Entreprise</title>
+    <link rel="shortcut icon" href="public/img/logos/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-    <header>
+    <!-- ═══ HEADER ═══ -->
+    <header id="main-header">
         <nav class="container">
             <div class="logo">
-                <img src="public\img\logos\logo.png" alt="Logo">
+                <img src="public/img/logos/logo.png" alt="PMS C&S Logo">
             </div>
-
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i
+                        class="fas fa-sun"></i></button>
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
             </div>
-
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" class="active">Accueil</a></li>
                 <li><a href="about.html">À propos</a></li>
                 <li><a href="solutions.html">Solutions</a></li>
@@ -32,139 +45,213 @@
         </nav>
     </header>
 
-  <section class="hero" id="hero-slider">
-    <div class="hero-overlay">
-        <div class="hero-content">
-            <h1 id="slider-title">Bienvenue chez PMS Conseil</h1>
-            <p id="slider-text">Cabinet spécialisé dans le conseil, l’expertise et l’accompagnement des entreprises.</p>
-            <a href="#" class="btn">EN SAVOIR PLUS</a>
-        </div>
-        
-        <div class="slider-indicators">
-            <span class="dot active"></span>
-            <span class="dot"></span>
-            <span class="dot"></span>
-        </div>
-    </div>
-    </section>
-    <section class="services container">
-        <h2 class="section-title">Nous fournissons des services
-extraordinaires</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Notre Mission</h3>
-                <p>Aider les entreprises à gagner en performance, à mieux décider et à maximiser leur rentabilité grâce à une gestion structurée des outils efficaces et un accompagnement orienté résultats.</p>
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="hero-slider">
+        <div class="hero-dots"></div>
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <p class="section-label">Cabinet de Conseil Premium</p>
+                <h1>Propulsez la <span class="gradient-text">Performance</span> de votre Entreprise</h1>
+                <p>Cabinet spécialisé dans le conseil, l'expertise et l'accompagnement des entreprises en matière de
+                    gestion, de finance et de performance organisationnelle.</p>
+                <div class="hero-buttons">
+                    <a href="solutions.html" class="btn-primary">Nos Solutions <i class="fas fa-arrow-right"></i></a>
+                    <a href="Contact.html" class="btn-outline">Contactez-nous</a>
+                </div>
+                <div class="slider-indicators">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
             </div>
-            <div class="service-card">
-                <i class="fas fa-headset"></i>
-                <h3>Nos Valeurs</h3>
-                <p>Travail d’équipe, Confidentialité, Intégrité, Recherche de l’excellence.</p>
-            </div>
-            <div class="service-card">
-                <i class="fas fa-chart-line"></i>
-                <h3>Notre Vision</h3>
-                <p>Devenir le cabinet conseil qui transforme durablement la manière dont les entreprises pilotent leurs performances et prennent leurs décisions.</p>
+            <div class="hero-visual reveal">
+                <div class="hero-glow hero-glow-1"></div>
+                <div class="hero-glow hero-glow-2"></div>
+                <div class="hero-visual-card">
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="hero-stat-info">
+                            <span>+30</span>
+                            <small>Partenaires de confiance</small>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="hero-stat-info">
+                            <span>+80</span>
+                            <small>Projets effectués</small>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon"><i class="fas fa-award"></i></div>
+                        <div class="hero-stat-info">
+                            <span>11 ans</span>
+                            <small>d'Expérience cumulée</small>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="hero-stat-info">
+                            <span>97%</span>
+                            <small>Satisfaction clients</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
-
-    <section class="partners-section">
-    <h2 class="section-title">Nos partenaires nous font confiance</h2>
-    
-    <div class="partners-slider">
-        <div class="partners-track">
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\3M_Cam_sarl-removebg-preview.png" alt="3M Cameroun "></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\TN-removebg-preview.png" alt="TN"></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\isoplex-removebg-preview.png" alt="ISOPLEX"></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\FIRST_CLASS-removebg-preview.png" alt="FIRST CLASS"></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\betterlife-removebg-preview.png" alt="BETTERLIFE"></div>
-            
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\3M_Cam_sarl-removebg-preview.png" alt="3M Cameroun "></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\TN-removebg-preview.png" alt="TN"></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\isoplex-removebg-preview.png" alt="ISOPLEX"></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\FIRST_CLASS-removebg-preview.png" alt="FIRST CLASS"></div>
-            <div class="partner-logo"><img src="public\img\entreprises partenaires\betterlife-removebg-preview.png" alt="BETTERLIFE"></div>
-            
-
-        </div>
-    </div>
     </section>
 
-    <section class="stats-section">
-    <div class="container stats-grid">
-        <div class="stat-item">
-    <span class="counter" data-target="30">0</span>
-    <p>Partenaires</p>
-        </div>
-        <div class="stat-item">
-    <span class="counter" data-target="80">0</span>
-    <p>Projets  Effectués</p>
-        </div>
-        <div class="stat-item">
-    <span class="counter" data-target="11">0</span>
-    <p>Années d'Expériences</p>
-        </div>
-        <div class="stat-item">
-    <span class="counter" data-target="97" data-type="percent">0%</span>
-    <p>Satisfations Clients</p>
-        </div>
-    </div>
-</section>
-
-    <footer class="main-footer">
-    <div class="container footer-grid">
-        <div class="footer-col about">
-            <div class="footer-logo">
-                <img src="public\img\logos\logo.png" alt="PMS C&S Logo">
-            </div>
-            <p>Expertise, Conseil et Accompagnement pour la performance durable de votre entreprise.</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-            </div>
-        </div>
-
-        <div class="footer-col">
-            <h4>Liens Rapides</h4>
-            <ul>
-                <li><a href="about.html">Qui sommes-nous ?</a></li>
-                <li><a href="Carrière.html">Informations</a></li>
-                <li><a href="Contact.html">Contactez-nous</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Nos Solutions</h4>
-            <ul>
-                <li><a>Conseil & Gestion</a></li>
-                <li><a>Audit & Finance</a></li>
-                <li><a>Ingénieries & Projets</a></li>
-                <li><a>Solutions Informatiques</a></li>
-                <li><a>Formation</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Contactez-nous</h4>
-            <div class="contact-info">
-                <p><i class="fas fa-map-marker-alt"></i>Rue Expert, Lendi</p>
-                <p><i class="fas fa-phone-alt"></i> +237 694 344 592 </p>
-                <p><i class="fas fa-phone-alt"></i> +237 674 834 911</p>
-                <p><i class="fab fa-whatsapp"></i> +237 694 344 592</p>
-                <p><i class="fas fa-envelope"></i> contact@pmsconseil.com</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer-bottom">
+    <!-- ═══ SERVICES BENTO ═══ -->
+    <section class="services-section" id="services">
         <div class="container">
-            <p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p>
+            <p class="section-label text-center reveal">Ce qui nous définit</p>
+            <h2 class="section-title text-center reveal">Des services <span class="gradient-text">extraordinaires</span>
+            </h2>
+            <p class="section-desc text-center mx-auto reveal">Une approche personnalisée, pragmatique et orientée
+                résultats pour chaque entreprise que nous accompagnons.</p>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="icon-wrap"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Notre Mission</h3>
+                    <p>Aider les entreprises à gagner en performance, à mieux décider et à maximiser leur rentabilité
+                        grâce à une gestion structurée, des outils efficaces et un accompagnement orienté résultats.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="icon-wrap"><i class="fas fa-headset"></i></div>
+                    <h3>Nos Valeurs</h3>
+                    <p>Travail d'équipe, Confidentialité, Intégrité et Recherche de l'excellence. Chaque mission est
+                        guidée par une éthique irréprochable.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="icon-wrap"><i class="fas fa-chart-line"></i></div>
+                    <h3>Notre Vision</h3>
+                    <p>Devenir le cabinet conseil qui transforme durablement la manière dont les entreprises pilotent
+                        leurs performances et prennent leurs décisions.</p>
+                </div>
+            </div>
         </div>
-    </div>
-</footer>
+    </section>
+
+    <!-- ═══ PARTNERS ═══ -->
+    <section class="partners-section">
+        <div class="container">
+            <p class="section-label text-center reveal">Écosystème</p>
+            <h2 class="section-title text-center reveal">Nos partenaires nous font <span
+                    class="gradient-text">confiance</span></h2>
+        </div>
+        <div class="partners-slider">
+            <div class="partners-track">
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/3M_Cam_sarl-removebg-preview.png"
+                        alt="3M Cameroun"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/TN-removebg-preview.png"
+                        alt="TN"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/isoplex-removebg-preview.png"
+                        alt="ISOPLEX"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/FIRST_CLASS-removebg-preview.png"
+                        alt="FIRST CLASS"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/betterlife-removebg-preview.png"
+                        alt="BETTERLIFE"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/3M_Cam_sarl-removebg-preview.png"
+                        alt="3M Cameroun"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/TN-removebg-preview.png"
+                        alt="TN"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/isoplex-removebg-preview.png"
+                        alt="ISOPLEX"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/FIRST_CLASS-removebg-preview.png"
+                        alt="FIRST CLASS"></div>
+                <div class="partner-logo"><img src="public/img/entreprises partenaires/betterlife-removebg-preview.png"
+                        alt="BETTERLIFE"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ STATS ═══ -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <span class="counter" data-target="30">0</span>
+                    <p>Partenaires</p>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="counter" data-target="80">0</span>
+                    <p>Projets Effectués</p>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="counter" data-target="11">0</span>
+                    <p>Années d'Expérience</p>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="counter" data-target="97" data-type="percent">0%</span>
+                    <p>Satisfaction Clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-inner reveal">
+                <h2>Prêt à transformer votre entreprise ?</h2>
+                <p>Contactez-nous dès aujourd'hui pour structurer et booster la performance de votre activité.</p>
+                <a href="Contact.html" class="btn-white">Parlons de votre projet <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="public/img/logos/logo.png" alt="PMS C&S Logo">
+                </div>
+                <p>Expertise, Conseil et Accompagnement pour la performance durable de votre entreprise.</p>
+                <div class="social-links">
+                    <a href="https://web.facebook.com/pmsgroupscmr/" aria-label="Facebook"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Liens Rapides</h4>
+                <ul>
+                    <li><a href="about.html">Qui sommes-nous ?</a></li>
+                    <li><a href="Carrière.html">Informations</a></li>
+                    <li><a href="Contact.html">Contactez-nous</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Nos Solutions</h4>
+                <ul>
+                    <li><a href="solutions.html">Conseil & Gestion</a></li>
+                    <li><a href="solutions.html">Audit & Finance</a></li>
+                    <li><a href="solutions.html">Ingénieries & Projets</a></li>
+                    <li><a href="solutions.html">Solutions Informatiques</a></li>
+                    <li><a href="solutions.html">Formation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contactez-nous</h4>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Rue Expert, Lendi</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 694 344 592</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 674 834 911</p>
+                    <p><i class="fab fa-whatsapp"></i> +237 694 344 592</p>
+                    <p><i class="fas fa-envelope"></i> contact@pmsconseil.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
 
     <script src="script-v2.js"></script>
 </body>
+
 </html>

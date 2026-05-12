@@ -1,190 +1,201 @@
-// Animation simple pour le Header au scroll
-window.addEventListener('scroll', function() {
-    const header = document.querySelector('header');
-    if (window.scrollY > 50) {
-        header.style.padding = '10px 0';
-        header.style.background = 'rgba(255, 255, 255, 0.95)';
+/* ═══════════════════════════════════════════
+   PMS C&S SARL — Main Script v3
+   Premium Animations & Interactions
+   ═══════════════════════════════════════════ */
+
+(function() {
+    'use strict';
+
+    // ─── THEME TOGGLE ───
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+
+    if (currentTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        if (themeToggleBtn) themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
     } else {
-        header.style.padding = '0';
-        header.style.background = '#fff';
+        if (themeToggleBtn) themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
     }
-});
 
-
-
-// 1. Définition des données (Images locales et Textes)
-const sliderData = [
-    {
-        image: 'public/img/slider/slider1.jpg', // Remplacez par vos chemins locaux
-        title: "Bienvenue chez PMS C&S SARL",
-        text: "cabinet spécialisé dans le conseil, l’expertise et l’accompagnement des entreprises en matière de gestion, de finance et de performance organisationnelle."
-    },
-    {
-        image: 'public/img/slider/slider2..jpg',
-        title: "Professionalisme",
-        text: "Accompagnement des entreprises de divers secteurs grâce à une approche personnalisée, pragmatique et orientée résultats."
-    },
-    {
-        image: 'public/img/slider/slider3.jpeg',
-        title: "Solutions & Services",
-        text: "Contactez-nous dès aujourd’hui pour structurer et booster la performance de votre entreprise."
-    }
-];
-
-let currentIndex = 0;
-
-// 2. Sélection des éléments
-const heroSection = document.getElementById('hero-slider');
-const titleElement = document.getElementById('slider-title');
-const textElement = document.getElementById('slider-text');
-const dots = document.querySelectorAll('.dot');
-
-// 3. Fonction de mise à jour
-const slider = document.querySelector('.slider');
-
-function updateSlider() {
-    const current = sliderData[currentIndex];
-
-    // Changer l'image de fond
-    heroSection.style.backgroundImage = `url('${current.image}')`;
-
-    // Changer le texte avec un petit effet de reset d'animation
-    titleElement.style.animation = 'none';
-    titleElement.offsetHeight; // Trigger reflow
-    titleElement.style.animation = null;
-    
-    titleElement.textContent = current.title;
-    textElement.textContent = current.text;
-
-    // Mettre à jour les indicateurs (petites barres)
-    dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentIndex);
-    });
-
-    // Passer à l'index suivant
-    currentIndex = (currentIndex + 1) % sliderData.length;
-}
-
-// 4. Lancement automatique toutes les 5 secondes
-setInterval(updateSlider, 6000);
-
-// Initialisation au chargement
-updateSlider();
-
-document.addEventListener("DOMContentLoaded", function() {
-    const observerOptions = {
-        threshold: 0.50 // Déclenche l'animation quand 15% de l'élément est visible
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // On ajoute la classe CSS qui contient l'animation
-                entry.target.classList.add('reveal');
-                // On arrête d'observer une fois l'animation jouée
-                observer.unobserve(entry.target);
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
             }
         });
-    }, observerOptions);
+    }
 
-    // On cible toutes nos cartes de services
-    const cards = document.querySelectorAll('.service-card');
-    cards.forEach(card => {
-        observer.observe(card);
-    });
-});
+    // ─── HEADER SCROLL EFFECT ───
+    const header = document.getElementById('main-header');
+    if (header) {
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            header.classList.toggle('scrolled', y > 50);
+            lastScroll = y;
+        }, { passive: true });
+    }
 
-document.addEventListener("DOMContentLoaded", () => {
-    const counters = document.querySelectorAll('.counter');
-    
-    const startCounting = (el) => {
+    // ─── MOBILE MENU ───
+    const menu = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    if (menu && navLinks) {
+        menu.addEventListener('click', () => {
+            menu.classList.toggle('is-active');
+            navLinks.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        });
+        document.querySelectorAll('#nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('is-active');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+    }
+
+    // ─── REVEAL ON SCROLL ───
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ─── ANIMATED COUNTERS ───
+    function animateCounter(el) {
         const target = +el.getAttribute('data-target');
-        const type = el.getAttribute('data-type'); // On récupère le type (percent ou non)
-        const duration = 2000; 
-        const stepTime = Math.abs(Math.floor(duration / target));
-        
-        let current = 0;
+        const isPercent = el.getAttribute('data-type') === 'percent';
+        const duration = 2000;
+        const start = performance.now();
 
-        const timer = setInterval(() => {
-            current += 1;
-            
-            // LOGIQUE D'AFFICHAGE
-            if (type === 'percent') {
-                el.innerText = `${current}%`; // Format 98%
+        function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+        function step(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const value = Math.round(easeOutQuart(progress) * target);
+
+            el.textContent = isPercent ? `${value}%` : `+${value}`;
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
             } else {
-                el.innerText = `+${current}`; // Format +15
+                el.textContent = isPercent ? `${target}%` : `+${target}`;
             }
+        }
+        requestAnimationFrame(step);
+    }
 
-            if (current >= target) {
-                clearInterval(timer);
-                // On s'assure de fixer la valeur finale propre
-                el.innerText = (type === 'percent') ? `${target}%` : `+${target}`;
-            }
-        }, stepTime);
-    };
-
-    const observer = new IntersectionObserver((entries) => {
+    const counterObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                startCounting(entry.target);
-                observer.unobserve(entry.target);
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
             }
         });
     }, { threshold: 0.5 });
 
-    counters.forEach(counter => observer.observe(counter));
-});
+    document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
 
+    // ─── HERO SLIDER (Text rotation) ───
+    const sliderData = [
+        {
+            title: 'Propulsez la <span class="gradient-text">Performance</span> de votre Entreprise',
+            text: "Cabinet spécialisé dans le conseil, l'expertise et l'accompagnement des entreprises en matière de gestion, de finance et de performance organisationnelle."
+        },
+        {
+            title: 'Un <span class="gradient-text">Professionnalisme</span> à toute épreuve',
+            text: "Accompagnement des entreprises de divers secteurs grâce à une approche personnalisée, pragmatique et orientée résultats."
+        },
+        {
+            title: 'Solutions & <span class="gradient-text">Services</span> sur mesure',
+            text: "Contactez-nous dès aujourd'hui pour structurer et booster la performance de votre entreprise."
+        }
+    ];
 
-const observerOptions = {
-    threshold: 0.1, // Se déclenche dès que 10% de la carte est visible
-    rootMargin: "0px 0px -50px 0px"
-};
+    const heroTitle = document.querySelector('.hero-content h1');
+    const heroText = document.querySelector('.hero-content > p:not(.section-label)');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlide = 0;
 
-const revealOnScroll = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-            // On ajoute un petit délai progressif (cascade)
-            setTimeout(() => {
-                entry.target.classList.add('active');
-                // console.log("Élément activé !"); // Supprimez le // pour tester dans la console
-            }, index * 150);
-            
-            observer.unobserve(entry.target);
+    function updateHeroSlider() {
+        if (!heroTitle || !heroText) return;
+        const slide = sliderData[currentSlide];
+
+        heroTitle.style.opacity = '0';
+        heroTitle.style.transform = 'translateY(12px)';
+        heroText.style.opacity = '0';
+
+        setTimeout(() => {
+            heroTitle.innerHTML = slide.title;
+            heroText.textContent = slide.text;
+            heroTitle.style.opacity = '1';
+            heroTitle.style.transform = 'translateY(0)';
+            heroText.style.opacity = '1';
+        }, 400);
+
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        currentSlide = (currentSlide + 1) % sliderData.length;
+    }
+
+    if (heroTitle) {
+        heroTitle.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        heroText.style.transition = 'opacity 0.4s ease';
+        setInterval(updateHeroSlider, 6000);
+    }
+
+    // ─── DOT CLICK ───
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            currentSlide = i;
+            updateHeroSlider();
+        });
+    });
+
+    // ─── ACCORDION (Career page) ───
+    document.querySelectorAll('.job-header-bar').forEach(header => {
+        header.addEventListener('click', () => {
+            header.parentElement.classList.toggle('open');
+        });
+    });
+
+    // ─── JOB EXPIRY CHECK ───
+    document.querySelectorAll('.job-item[data-expiry]').forEach(card => {
+        const expiry = new Date(card.getAttribute('data-expiry'));
+        const status = card.querySelector('.job-status');
+        const btn = card.querySelector('.btn-postuler');
+        if (expiry < new Date()) {
+            card.classList.add('expired');
+            if (status) { status.textContent = 'Expiré'; status.classList.remove('status-active'); status.classList.add('status-expired'); }
+            if (btn) { btn.textContent = 'Clôturé'; btn.style.pointerEvents = 'none'; btn.style.opacity = '0.4'; }
+        } else {
+            if (status) { status.textContent = 'Actif'; status.classList.remove('status-expired'); status.classList.add('status-active'); }
         }
     });
-}, observerOptions);
 
-// Cette fonction initialise l'observation
-function initAnimations() {
-    const items = document.querySelectorAll('.reveal-item');
-    if (items.length > 0) {
-        items.forEach(item => revealOnScroll.observe(item));
+    // ─── PARALLAX GLOW ───
+    const glows = document.querySelectorAll('.hero-glow');
+    if (glows.length) {
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 30;
+            const y = (e.clientY / window.innerHeight - 0.5) * 30;
+            glows.forEach((g, i) => {
+                const factor = i === 0 ? 1 : -1;
+                g.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+            });
+        }, { passive: true });
     }
-}
 
-// On lance au chargement
-window.addEventListener('load', initAnimations);
-
-
-
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
-    const menu = document.querySelector('#mobile-menu');
-    const menuLinks = document.querySelector('.nav-links');
-
-    if (menu) {
-        menu.addEventListener('click', () => {
-            menu.classList.toggle('is-active');
-            menuLinks.classList.toggle('active');
-        });
-
-        // Fermer le menu si on clique sur un lien (pour les sites One Page)
-        document.querySelectorAll('.nav-links a').forEach(n => n.addEventListener('click', () => {
-            menu.classList.remove('is-active');
-            menuLinks.classList.remove('active');
-        }));
-    }
-});
+})();

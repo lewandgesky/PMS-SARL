@@ -172,16 +172,18 @@
     });
 
     // ─── JOB EXPIRY CHECK ───
-    document.querySelectorAll('.job-item[data-expiry]').forEach(card => {
+    document.querySelectorAll('.job-card[data-expiry]').forEach(card => {
         const expiry = new Date(card.getAttribute('data-expiry'));
         const status = card.querySelector('.job-status');
         const btn = card.querySelector('.btn-postuler');
-        if (expiry < new Date()) {
-            card.classList.add('expired');
+        if (!isNaN(expiry) && expiry < new Date()) {
+            card.classList.add('job-expired');
             if (status) { status.textContent = 'Expiré'; status.classList.remove('status-active'); status.classList.add('status-expired'); }
-            if (btn) { btn.textContent = 'Clôturé'; btn.style.pointerEvents = 'none'; btn.style.opacity = '0.4'; }
+            if (btn) { btn.innerHTML = 'Clôturé <i class="fas fa-lock"></i>'; btn.style.pointerEvents = 'none'; btn.style.opacity = '0.4'; }
         } else {
+            card.classList.remove('job-expired');
             if (status) { status.textContent = 'Actif'; status.classList.remove('status-expired'); status.classList.add('status-active'); }
+            if (btn) { btn.innerHTML = 'Postuler <i class="fas fa-arrow-right"></i>'; btn.style.pointerEvents = 'auto'; btn.style.opacity = '1'; }
         }
     });
 

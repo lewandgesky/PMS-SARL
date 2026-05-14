@@ -3,7 +3,7 @@
    Premium Animations & Interactions
    ═══════════════════════════════════════════ */
 
-(function() {
+(function () {
     'use strict';
 
     // ─── THEME TOGGLE ───

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contactez PMS Conseil & Shop — formulaire, téléphone, email et localisation à Douala, Cameroun.">
+    <meta name="description"
+        content="Contactez PMS Conseil & Shop — formulaire, téléphone, email et localisation à Douala, Cameroun.">
     <title>Contact | PMS C&S SARL</title>
     <link rel="shortcut icon" href="public/img/logos/logo.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,13 +14,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
+
 <body>
 
     <header id="main-header">
         <nav class="container">
             <div class="logo"><img src="public/img/logos/logo.png" alt="Logo"></div>
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i
+                        class="fas fa-sun"></i></button>
                 <div class="menu-toggle" id="mobile-menu">
                     <span class="bar"></span><span class="bar"></span><span class="bar"></span>
                 </div>
@@ -33,11 +37,12 @@
         </nav>
     </header>
 
-    <section class="contact-hero">
+    <section class="contact-hero hero-contact">
         <div class="container">
             <p class="section-label reveal">Parlons de votre projet</p>
-            <h1 class="reveal">Contactez-<span class="gradient-text">nous</span></h1>
-            <p class="reveal" style="color: var(--text-dim);">Notre équipe d'experts est à votre disposition pour répondre à vos besoins spécifiques.</p>
+            <h1 class="reveal">Contactez-nous</h1>
+            <p class="reveal" style="color: rgba(255, 255, 255, 0.8);">Notre équipe d'experts est à votre disposition
+                pour répondre à vos besoins spécifiques.</p>
         </div>
     </section>
 
@@ -46,24 +51,26 @@
             <div class="info-card reveal">
                 <i class="fas fa-map-marker-alt"></i>
                 <h3>Visitez nos bureaux</h3>
-                <p>Rue Expert, Lendi<br>Douala — Cameroun</p>
+                <p>14eme Rue Expert, Lendi<br>Douala — Cameroun</p>
             </div>
             <div class="info-card reveal">
                 <i class="fas fa-phone-alt"></i>
                 <h3>Parlons-en</h3>
-                <p><i class="fab fa-whatsapp" style="color: var(--accent);"></i> +237 694 344 592<br>+237 674 834 911</p>
+                <p><i class="fab fa-whatsapp" style="color: var(--accent);"></i> +237 659 605 092<br>+237 674 834 911
+                </p>
             </div>
             <div class="info-card reveal">
                 <i class="fas fa-envelope"></i>
                 <h3>Envoyez un e-mail</h3>
-                <p>contact@pmsconseil.com</p>
+                <p>contact@pmsconseils.com</p>
             </div>
         </div>
     </section>
 
     <div class="contact-intro container reveal">
         <h2>Vous avez un projet ou une <span class="gradient-text">question</span> ?</h2>
-        <p>Remplissez le formulaire ci-dessous. Notre équipe vous répondra dans les plus brefs délais pour discuter de vos besoins et vous proposer des solutions sur mesure.</p>
+        <p>Remplissez le formulaire ci-dessous. Notre équipe vous répondra dans les plus brefs délais pour discuter de
+            vos besoins et vous proposer des solutions sur mesure.</p>
     </div>
 
     <section class="container" style="padding-bottom: 80px;">
@@ -85,20 +92,26 @@
                 </form>
             </div>
             <div class="map-container reveal">
-                <iframe src="https://maps.google.com/maps?q=4.1425545502758,9.773077937554016&t=h&z=16&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <iframe src="https://maps.google.com/maps?q=4.1425545502758,9.773077937554016&t=h&z=16&output=embed"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </section>
 
-    <div class="footer-bottom"><div class="container"><p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p></div></div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; 2026 PMS C&S SARL. Tous droits réservés.</p>
+        </div>
+    </div>
 
-    <script type="text/javascript">(function(){ emailjs.init("1yWA4dRfwA1f7yD1e"); })();</script>
+    <script type="text/javascript">(function () { emailjs.init("1yWA4dRfwA1f7yD1e"); })();</script>
     <script src="script-v2.js"></script>
     <script>
         // Contact form EmailJS
         const contactForm = document.getElementById('contact-form');
         if (contactForm) {
-            contactForm.addEventListener('submit', function(e) {
+            contactForm.addEventListener('submit', function (e) {
                 e.preventDefault();
                 const btn = document.getElementById('submit-btn');
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi...';
@@ -117,4 +130,5 @@
         }
     </script>
 </body>
+
 </html>

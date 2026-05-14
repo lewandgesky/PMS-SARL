@@ -112,15 +112,15 @@
     // ─── HERO SLIDER (Text rotation) ───
     const sliderData = [
         {
-            title: 'Propulsez la <span class="gradient-text">Performance</span> de votre Entreprise',
+            title: 'Propulsez la Performance de votre Entreprise',
             text: "Cabinet spécialisé dans le conseil, l'expertise et l'accompagnement des entreprises en matière de gestion, de finance et de performance organisationnelle."
         },
         {
-            title: 'Un <span class="gradient-text">Professionnalisme</span> à toute épreuve',
+            title: 'Un Professionnalisme à toute épreuve',
             text: "Accompagnement des entreprises de divers secteurs grâce à une approche personnalisée, pragmatique et orientée résultats."
         },
         {
-            title: 'Solutions & <span class="gradient-text">Services</span> sur mesure',
+            title: 'Solutions & Services sur mesure',
             text: "Contactez-nous dès aujourd'hui pour structurer et booster la performance de votre entreprise."
         }
     ];

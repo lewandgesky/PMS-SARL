@@ -16,6 +16,138 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Promo Badge */
+        .promo-badge {
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 12px;
+            margin-left: 5px;
+            vertical-align: top;
+            animation: pulse-promo 1.5s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes pulse-promo {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); transform: scale(1); }
+            50% { transform: scale(1.05); }
+            70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); transform: scale(1); }
+        }
+
+        /* Promo Modal */
+        .promo-modal {
+            display: none; 
+            position: fixed; 
+            z-index: 9999; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.6); 
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .promo-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .promo-modal-content {
+            background-color: var(--bg);
+            margin: auto;
+            padding: 20px;
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .promo-close {
+            color: var(--text-dim);
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .promo-close:hover,
+        .promo-close:focus {
+            color: var(--text-heading);
+            text-decoration: none;
+        }
+
+        .promo-carousel {
+            position: relative;
+            margin: 10px 0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 250px;
+            background: #f0f0f0;
+        }
+
+        .promo-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .promo-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .promo-prev, .promo-next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 10px 14px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .promo-prev { left: 0; border-radius: 3px 0 0 3px; }
+        .promo-next { right: 0; border-radius: 0 3px 3px 0; }
+        .promo-prev:hover, .promo-next:hover { background-color: rgba(0,0,0,0.8); }
+
+        .promo-text h3 {
+            margin-top: 15px;
+            color: var(--accent);
+            font-family: var(--font-display);
+        }
+        
+        .promo-text p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: var(--text-dim);
+        }
+    </style>
 </head>
 
 <body>
@@ -39,7 +171,7 @@
                 <li><a href="index.html" class="active">Accueil</a></li>
                 <li><a href="about.html">À propos</a></li>
                 <li><a href="solutions.html">Solutions</a></li>
-                <li><a href="Carrière.html">Informations</a></li>
+                <li><a href="Carrière.html">Informations <span class="nav-badge promo-badge">Promo</span></a></li>
                 <li><a href="Contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -219,7 +351,96 @@
         </div>
     </footer>
 
+    <!-- ═══ PROMO MODAL ═══ -->
+    <div id="promoModal" class="promo-modal">
+        <div class="promo-modal-content">
+            <span class="promo-close">&times;</span>
+            <div class="promo-carousel">
+                <div class="promo-slide fade" style="display: block;">
+                    <img src="public/img/infos/sage_100.jpeg" alt="Promotion Sage 100">
+                </div>
+                <div class="promo-slide fade">
+                    <img src="public/img/infos/sage_paie.png" alt="Promotion Sage Paie">
+                </div>
+                <div class="promo-slide fade">
+                    <img src="public/img/infos/formation.jpeg" alt="Promotion Formation">
+                </div>
+                <a class="promo-prev" onclick="plusSlides(-1)">&#10094;</a>
+                <a class="promo-next" onclick="plusSlides(1)">&#10095;</a>
+            </div>
+            <div class="promo-text">
+                <h3>Offre Spéciale !</h3>
+                <p>Découvrez nos promotions exceptionnelles sur les logiciels Sage et nos formations.</p>
+                <a href="Carrière.html" class="btn-primary">En savoir plus</a>
+            </div>
+        </div>
+    </div>
+
     <script src="script-v2.js"></script>
+    <script>
+        // Promo Modal Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const promoModal = document.getElementById('promoModal');
+            const closeBtn = document.querySelector('.promo-close');
+            const promoBadges = document.querySelectorAll('.promo-badge');
+
+            // Vérification de la date de fin de promotion (30 Juillet 2026 à 00:00:00)
+            const expirationDate = new Date('2026-07-30T00:00:00');
+            const currentDate = new Date();
+
+            if (currentDate >= expirationDate) {
+                // Si la date est dépassée, cacher les badges et ne pas afficher la modale
+                promoBadges.forEach(badge => badge.style.display = 'none');
+            } else {
+                // Afficher la modale après 2 secondes si non vue dans la session
+                if (!sessionStorage.getItem('promoSeen')) {
+                    setTimeout(() => {
+                        promoModal.classList.add('show');
+                    }, 2000);
+                }
+            }
+
+            closeBtn.addEventListener('click', () => {
+                promoModal.classList.remove('show');
+                sessionStorage.setItem('promoSeen', 'true');
+            });
+
+            // Close on outside click
+            window.addEventListener('click', (e) => {
+                if (e.target == promoModal) {
+                    promoModal.classList.remove('show');
+                    sessionStorage.setItem('promoSeen', 'true');
+                }
+            });
+        });
+
+        // Carousel Logic
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("promo-slide");
+            if (slides.length === 0) return;
+            if (n > slides.length) {slideIndex = 1}
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slides[slideIndex-1].style.display = "block";
+        }
+
+        // Auto-advance carousel
+        setInterval(() => {
+            if (document.getElementById('promoModal').classList.contains('show')) {
+                plusSlides(1);
+            }
+        }, 3000);
+    </script>
 </body>
 
 </html>
